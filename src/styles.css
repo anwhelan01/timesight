@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #090a0c;
+  --color-foreground: #ecece8;
+  --color-card: #121418;
+  --color-card-foreground: #ecece8;
+  --color-muted: #191c21;
+  --color-muted-foreground: #8a8e96;
+  --color-border: #252a32;
+  --color-primary: #dce3ec;
+  --color-primary-foreground: #0c0d10;
+  --color-secondary: #191c21;
+  --color-secondary-foreground: #ecece8;
+  --color-accent: #1c222c;
+  --color-accent-foreground: #dce3ec;
+  --color-ring: #dce3ec;
+  --color-destructive: #c48984;
+  --color-input: #252a32;
+  --color-chart-history: #c9d0d8;
+  --color-chart-forecast: #9bb8c4;
+  --color-chart-band: #9bb8c4;
+  --color-up: #8aa38a;
+  --color-down: #c48984;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius: 12px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html,
+  body,
+  #app {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    min-height: 100dvh;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-chart-forecast) 35%, transparent);
+    color: var(--color-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.stagger-in {
+  animation: fade-up 400ms var(--ease-smooth-out) both;
+}
+
+.stagger-in:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-in:nth-child(2) {
+  animation-delay: 40ms;
+}
+.stagger-in:nth-child(3) {
+  animation-delay: 80ms;
+}
+.stagger-in:nth-child(4) {
+  animation-delay: 120ms;
+}
+.stagger-in:nth-child(5) {
+  animation-delay: 160ms;
+}
