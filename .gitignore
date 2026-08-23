@@ -14,7 +14,7 @@ coverage
 screenshots
 artifacts
 .grok
-AGENTS.md
+# AGENTS.md is the Hermes project harness — do commit it
 startup.sh
 *.local
 
