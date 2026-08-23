@@ -17,3 +17,7 @@ artifacts
 AGENTS.md
 startup.sh
 *.local
+
+# Hermes personal overrides
+AGENTS.override.md
+.hermes/*.local.yaml

@@ -1,0 +1,7 @@
+# Hermes cron jobs, namespaced [bot:timesight] <name>
+routines:
+  - name: sunday-backtest
+    schedule: "0 18 * * 0"
+    timezone: Europe/London
+    prompt: |
+      Run a backtest on the last loaded series. Report horizon, MAPE, peak, trough, and whether the band is honest.
