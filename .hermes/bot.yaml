@@ -1,0 +1,20 @@
+name: timesight
+title: Timesight
+description: "Zero-shot forecasting studio for sales, prices, traffic, and energy."
+avatar:
+  silhouette: nub
+  color: teal
+soul: SOUL.md
+skills:
+  - timesight
+toolsets:
+  - terminal
+  - web
+groups:
+  - markets
+  - desks
+mentions:
+  - quiet-alpha
+  - meridian
+agent:
+  bot_mode_protocol: true
